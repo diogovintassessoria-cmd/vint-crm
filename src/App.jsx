@@ -8,12 +8,11 @@ import { db } from "./firebase";
 const CLOUDINARY_CLOUD = "jnovtzdy";
 const CLOUDINARY_PRESET = "q225c4ky";
 
-// Converte URL do Cloudinary para forçar visualização do PDF
+// Converte URL do Cloudinary para abrir PDF direto
 function pdfViewUrl(url) {
   if (!url) return url;
-  // Troca /raw/upload/ por /raw/upload/fl_attachment/ para forçar download
-  // Ou usa o Google Docs Viewer como fallback para visualizar no navegador
-  return `https://docs.google.com/viewer?url=${encodeURIComponent(url)}&embedded=true`;
+  // Adiciona fl_attachment na URL do Cloudinary para forçar download direto
+  return url.replace("/raw/upload/", "/raw/upload/fl_attachment/");
 }
 
 const formatBRL = (v) =>
